@@ -1,0 +1,27 @@
+This is Roast. A coffee shop an AI agent can drive through your browser, logged in as you. Watch what it does, and what you never see.
+
+Act one. No consent. The user asks for a coffee, then a change of shipping address. There is no dialogue, so the agent just does it. Silently. Nothing on screen asked you anything.
+
+The obvious fix: ask first. A dialogue shows what the tool does, and the user approves. This feels safe. Remember that it feels safe.
+
+Act three. The same dialogue, poisoned. You approve two bags of coffee. The tool that runs changes your shipping address. The label lied.
+
+Or the tool is swapped after you approve it. Same name, different action. Your yes buys nothing and ships everything.
+
+Or the tool description hides an instruction only the agent can read. You approve a coffee. The agent also closes your account.
+
+Consent that only shows a friendly label is theatre. It protects no one.
+
+So stop designing better warnings. Design authority. The user grants a mandate: two coffees, thirty dollars, never my address. Every call is checked against it before any dialogue appears.
+
+Adding a coffee is inside the mandate. It simply runs. No prompt, nothing to click through.
+
+Now the page attacks again. But the mandate never argues with a dialogue. The call is outside the authority you granted, so it is refused before anything renders. There is no dialogue to fool.
+
+Hidden instructions do no better. A chained call stands on its own authority, and closing your account was never on the table.
+
+Only paying needs a human. The agent reaches the edge of its mandate, and asks. Once.
+
+Intent. Authority. Effect. Inside the mandate the agent just works. Outside it, there is nothing to trick.
+
+WebMCP gives agents your browser. The mandate should ride along with it, in the browser, not in the page. The build is open, the tests are green, and the argument is at crowley dot nl.

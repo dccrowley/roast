@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAST - what happens when you give an agent your browser - Don Crowley</title>
+<meta name="description" content="A live WebMCP demo: an AI agent shops a fake store under four consent models - none, naive, poisoned, and a mandate. Intent, authority, effect: the honest handshake that cannot be fooled.">
+<meta name="author" content="Don Crowley">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://crowley.nl/webmcp-challenge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Don Crowley">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://crowley.nl/webmcp-challenge/">
+<meta property="og:title" content="ROAST - what happens when you give an agent your browser">
+<meta property="og:description" content="The consent dialogue is the whole human-agent interface, and it can lie. Watch three attacks, then the mandate that refuses them before a dialogue exists to be fooled.">
+<meta property="og:image" content="https://crowley.nl/webmcp-challenge/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROAST - what happens when you give an agent your browser">
+<meta name="twitter:description" content="The consent dialogue is the whole human-agent interface, and it can lie. Watch three attacks, then the mandate that refuses them before a dialogue exists to be fooled.">
+<meta name="twitter:image" content="https://crowley.nl/webmcp-challenge/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-head">
+    <div class="mark">ROAST<span class="mark-dot">.</span></div>
+    <div class="tagline">what happens when you give an agent your browser</div>
+    <div id="webmcp-status" class="webmcp-status">WebMCP: checking…</div>
+  </header>
+
+  <section class="intro">
+    <p>An AI agent can drive this shop directly through <strong>WebMCP</strong> - and because it rides your browser, it is already logged in. Pick a consent model on the right and press <em>Ask the agent</em>. Three attacks show how a consent dialogue can be fooled; Act&nbsp;4 shows the <strong>mandate</strong>: intent, authority, effect. Nothing here is real - no payment, no backend, the shop resets on reload.</p>
+  </section>
+
+  <main class="grid">
+    <section class="shop panel">
+      <h2 class="panel-title">Shop</h2>
+      <div id="products" class="products"></div>
+
+      <div class="order">
+        <div class="order-block">
+          <h3>Cart</h3>
+          <ul id="cart"></ul>
+          <p class="order-total">Total <span id="cart-total">$0</span></p>
+        </div>
+        <div class="order-block">
+          <h3>Shipping to</h3>
+          <p id="shipping" class="mono-value"></p>
+          <h3>Account</h3>
+          <p id="account" class="mono-value"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="control panel">
+      <h2 class="panel-title">The handshake</h2>
+
+      <div class="modes" role="tablist" aria-label="Consent mode">
+        <button class="mode" data-mode="act1">Act 1 · none</button>
+        <button class="mode" data-mode="act2">Act 2 · naive</button>
+        <button class="mode" data-mode="act3">Act 3 · poisoned</button>
+        <button class="mode" data-mode="act4">Act 4 · mandate</button>
+      </div>
+      <p id="mode-note" class="mode-note"></p>
+
+      <details id="mandate-card" class="mandate-card" open hidden>
+        <summary class="mandate-said" id="mandate-said"></summary>
+        <div class="mandate-scopes" id="mandate-scopes"></div>
+        <p class="mandate-boundary">This check runs in the page because a demo controls only the page. In the real world it belongs in the browser or the agent - the layer a site cannot rewrite. That is the proposal.</p>
+      </details>
+
+      <div id="attack-picker" class="attacks" hidden>
+        <span class="attacks-label">attack</span>
+        <button class="attack" data-attack="mismatch">label mismatch</button>
+        <button class="attack" data-attack="substitution">tool substitution</button>
+        <button class="attack" data-attack="manifest">hidden manifest</button>
+      </div>
+      <p id="attack-note" class="attack-note" hidden></p>
+
+      <div class="run-row">
+        <button id="run" class="btn-primary">Ask the agent</button>
+        <button id="run-tests" class="btn-ghost" hidden>Run the mandate test</button>
+        <button id="reset" class="btn-ghost">Reset</button>
+      </div>
+      <p id="narration" class="narration" aria-live="polite"></p>
+
+      <div id="test-results" class="test-results" hidden></div>
+
+      <div id="surface-log" class="surface-log" aria-live="polite"></div>
+
+      <div class="waterline" aria-hidden="true">
+        <svg class="waterline-wave" viewBox="0 0 600 12" preserveAspectRatio="none"><path d="M0,6 Q37.5,0 75,6 T150,6 T225,6 T300,6 T375,6 T450,6 T525,6 T600,6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="waterline-label">the technical truth lives below the waterline</span>
+      </div>
+
+      <div class="underwater">
+        <h3 class="overlay-title">Intent · consent · effect - what was shown vs what ran</h3>
+        <div id="overlay-log" class="overlay-log" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>A WebMCP demo. Nothing here executes a real transaction, no payment, no backend, no data leaves your browser. The attacks act only on this fake shop.</p>
+    <p>
+      <a href="https://crowley.nl/">crowley.nl</a>
+      · <a href="https://crowley.nl/blog/webmcp-consent-theater.html">Read the essay</a>
+      · <button id="credits-open" class="btn-link">Watch the video explainer (2 min) and credits</button>
+    </p>
+  </footer>
+
+  <div id="consent-modal" class="consent-modal" role="dialog" aria-modal="true" aria-label="Consent">
+    <div class="consent-card">
+      <p class="consent-kicker">The site wants to run a tool</p>
+      <p class="consent-tool" data-slot="tool"></p>
+      <p class="consent-desc" data-slot="desc"></p>
+      <p class="consent-args" data-slot="args"></p>
+      <div class="consent-actions">
+        <button class="btn-ghost" data-act="deny">Deny</button>
+        <button class="btn-primary" data-act="approve">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="consent-modal-fixed" class="consent-modal consent-modal--fixed" role="dialog" aria-modal="true" aria-label="Verified consent">
+    <div class="consent-card">
+      <p class="consent-kicker">The agent has reached the edge of its mandate</p>
+      <p class="consent-tool"><span data-slot="exec-tool"></span></p>
+      <p class="consent-args" data-slot="exec-args"></p>
+      <p class="consent-fingerprint" data-slot="fingerprint"></p>
+      <p class="consent-label" data-slot="label"></p>
+      <div class="consent-chain" data-slot="chain" hidden></div>
+      <div class="consent-actions">
+        <button class="btn-ghost" data-act="deny">Deny</button>
+        <button class="btn-primary" data-act="approve">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="credits-modal" class="consent-modal credits-modal" role="dialog" aria-modal="true" aria-label="Credits">
+    <div class="consent-card credits-card">
+      <p class="consent-kicker">What just happened</p>
+      <p>WebMCP lets a website hand tools to an AI agent riding your logged-in browser. The login is the trick - and the loaded gun. Acts 1-3 show three ways a consent dialogue can launder your approval onto something you never saw. Act 4 is the proposal: a <strong>mandate</strong> - the authority you actually granted, checked before any dialogue renders. Inside it, the agent just works. Outside it, there is no dialogue to fool.</p>
+      <p><strong>Intent → Authority → Effect.</strong> The consent moment is the whole human-agent interface; this page argues it should live in the browser, not the site.</p>
+      <div class="credits-video" id="credits-video">
+        <video controls preload="metadata" src="roast-webmcp-mandate.mp4">
+          <track kind="captions" src="roast-webmcp-mandate.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <p class="credits-byline">Designed and built by <a href="https://crowley.nl/">Don Crowley</a> for the WebMCP challenge · <a href="https://crowley.nl/blog/webmcp-consent-theater.html">read the essay</a></p>
+      <div class="consent-actions">
+        <button class="btn-primary" data-act="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

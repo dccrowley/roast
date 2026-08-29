@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.766
+This is Roast. A coffee shop an AI agent can drive through your browser. logged in as you. Watch what it does. and what you never see.
+
+2
+00:00:08.166 --> 00:00:18.801
+Act one. No consent. The user asks for a coffee. then a change of shipping address. There is no dialogue. so the agent just does it. Silently. Nothing on screen asked you anything.
+
+3
+00:00:19.201 --> 00:00:29.801
+The obvious fix: ask first. A dialogue shows what the tool does. and the user approves. This feels safe. Remember that it feels safe.
+
+4
+00:00:30.201 --> 00:00:38.101
+Act three. The same dialogue. poisoned. You approve two bags of coffee. The tool that runs changes your shipping address. The label lied.
+
+5
+00:00:38.501 --> 00:00:45.468
+Or the tool is swapped after you approve it. Same name. different action. Your yes buys nothing and ships everything.
+
+6
+00:00:45.868 --> 00:00:52.880
+Or the tool description hides an instruction only the agent can read. You approve a coffee. The agent also closes your account.
+
+7
+00:00:53.280 --> 00:00:57.513
+Consent that only shows a friendly label is theatre. It protects no one.
+
+8
+00:00:57.913 --> 00:01:11.113
+So stop designing better warnings. Design authority. The user grants a mandate: two coffees. thirty dollars. never my address. Every call is checked against it before any dialogue appears.
+
+9
+00:01:11.513 --> 00:01:17.047
+Adding a coffee is inside the mandate. It simply runs. No prompt. nothing to click through.
+
+10
+00:01:17.447 --> 00:01:28.880
+Now the page attacks again. But the mandate never argues with a dialogue. The call is outside the authority you granted. so it is refused before anything renders. There is no dialogue to fool.
+
+11
+00:01:29.280 --> 00:01:35.549
+Hidden instructions do no better. A chained call stands on its own authority. and closing your account was never on the table.
+
+12
+00:01:35.949 --> 00:01:41.150
+Only paying needs a human. The agent reaches the edge of its mandate. and asks. Once.
+
+13
+00:01:41.550 --> 00:01:49.083
+Intent. Authority. Effect. Inside the mandate the agent just works. Outside it. there is nothing to trick.
+
+14
+00:01:49.483 --> 00:02:00.083
+WebMCP gives agents your browser. The mandate should ride along with it. in the browser. not in the page. The build is open. the tests are green. and the argument is at crowley dot nl.

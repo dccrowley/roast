@@ -1,0 +1,7 @@
+# Keep the demo's JS/CSS/HTML fresh: revalidate on every load so a redeploy is
+# picked up without a hard refresh. Guarded so a missing module cannot 500.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
